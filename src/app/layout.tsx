@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Onest, Unbounded } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getI18n } from "@/i18n/server";
@@ -27,6 +28,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SiteHeader t={t} locale={locale} />
         <main id="main" className="flex-1">{children}</main>
         <SiteFooter t={t} />
+        <Analytics />
       </body>
     </html>
   );
